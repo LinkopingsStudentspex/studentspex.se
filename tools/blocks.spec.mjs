@@ -31,7 +31,6 @@ export default {
 		icon: 'tickets-alt',
 		description: 'Stor startsidesbild för aktuell uppsättning. Omslagsbild och Lisse hämtas från uppsättningen.',
 		attributes: {
-			kickerText: s(),
 			headline: s( 'Vi ses <em>i februari</em>' ),
 			sub: s( 'Vi släpper biljetterna i december' ),
 			dateText: s(),
