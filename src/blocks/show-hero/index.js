@@ -91,18 +91,7 @@ function Edit( { attributes, setAttributes } ) {
 									),
 									year
 								) }
-							</strong>{ ' ' }
-							<Text
-								{ ...p }
-								attr="kickerText"
-								tag="span"
-								plain
-								placeholder={
-									show && show.premiere
-										? sprintf( 'Premiär %s', show.premiere )
-										: __( 'Premiär…', 'studentspex' )
-								}
-							/>
+							</strong>
 						</p>
 						<Text
 							{ ...p }

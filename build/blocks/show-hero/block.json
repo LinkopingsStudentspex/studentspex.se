@@ -8,10 +8,6 @@
   "description": "Stor startsidesbild för aktuell uppsättning. Omslagsbild och Lisse hämtas från uppsättningen.",
   "textdomain": "studentspex",
   "attributes": {
-    "kickerText": {
-      "type": "string",
-      "default": ""
-    },
     "headline": {
       "type": "string",
       "default": "Vi ses <em>i februari</em>"

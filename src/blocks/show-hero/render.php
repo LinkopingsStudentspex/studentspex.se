@@ -10,7 +10,6 @@ $show      = studentspex_show( studentspex_current_show_id() );
 $show_year = $show && $show['year'] ? $show['year'] : (int) gmdate( 'Y' ) + 1;
 $premiere  = $show && $show['performances'] ? studentspex_date_parts( $show['performances'][0]['date'] ) : null;
 
-$kicker = $attributes['kickerText'] ? wp_strip_all_tags( $attributes['kickerText'] ) : ( $premiere ? 'Premiär ' . $premiere['long'] : '' );
 $date   = $attributes['dateText'] ? wp_strip_all_tags( $attributes['dateText'] ) : ( $premiere ? 'Premiär ' . $premiere['long'] : '' );
 $venue  = wp_strip_all_tags( $attributes['venueText'] );
 $url1   = $attributes['btn1Url'] ? $attributes['btn1Url'] : studentspex_page_url( 'nasta-spex', 'biljetter' );
@@ -31,12 +30,6 @@ if ( $cover ) {
 		<div>
 			<p class="hero__kicker">
 				<strong><?php echo esc_html( sprintf( /* translators: %s: year */ __( 'Spex %s', 'studentspex' ), $show_year ) ); ?></strong>
-				<?php if ( $kicker ) : ?>
-					<span><?php echo esc_html( $kicker ); ?></span>
-				<?php endif; ?>
-				<?php if ( $show ) : ?>
-					<span class="hide-sm">· <?php echo esc_html( $show['venue'] ); ?></span>
-				<?php endif; ?>
 			</p>
 			<h1><?php echo studentspex_inline( $attributes['headline'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h1>
 			<?php if ( $attributes['sub'] ) : ?>

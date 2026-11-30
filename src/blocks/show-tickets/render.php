@@ -14,31 +14,34 @@ $count   = count( array_filter( array( $regular, $reduced, $support ) ) );
 $url     = $show ? $show['ticket_url'] : '';
 $heading = $show && $show['ticket_title'] ? $show['ticket_title'] : $attributes['fallbackTitle'];
 $text    = $show && $show['ticket_text'] ? $show['ticket_text'] : $attributes['fallbackText'];
+// When tickets are on sale every price box links to the ticket site.
+$box_tag  = $url ? 'a' : 'div';
+$box_attr = $url ? ' href="' . esc_url( $url ) . '" target="_blank" rel="noopener"' : '';
 ?>
 <div <?php echo studentspex_wrapper( 'tickets', array(), $attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<?php if ( $count ) : ?>
 		<div class="prices<?php echo 3 === $count ? ' prices--3' : ''; ?> reveal">
 			<?php if ( $regular ) : ?>
-				<div class="price price--main">
+				<<?php echo $box_tag; ?> class="price price--main"<?php echo $box_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 					<span class="price__label"><?php esc_html_e( 'Ordinarie', 'studentspex' ); ?></span>
 					<span class="price__amount"><?php echo esc_html( $regular ); ?><small>kr</small></span>
 					<span class="price__note"><?php esc_html_e( 'Fullt pris', 'studentspex' ); ?></span>
-				</div>
+				</<?php echo $box_tag; ?>>
 			<?php endif; ?>
 			<?php if ( $reduced ) : ?>
-				<div class="price">
+				<<?php echo $box_tag; ?> class="price"<?php echo $box_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 					<span class="price__label"><?php esc_html_e( 'Rabatterat', 'studentspex' ); ?></span>
 					<span class="price__amount"><?php echo esc_html( $reduced ); ?><small>kr</small></span>
 					<span class="price__note"><?php echo esc_html( $show['price_reduced_note'] ); ?></span>
-				</div>
+				</<?php echo $box_tag; ?>>
 			<?php endif; ?>
 			<?php if ( $support ) : ?>
-				<div class="price price--support">
+				<<?php echo $box_tag; ?> class="price price--support"<?php echo $box_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 					<span class="price__badge"><?php esc_html_e( 'Stöd spexet', 'studentspex' ); ?></span>
 					<span class="price__label"><?php esc_html_e( 'Robin Hood', 'studentspex' ); ?></span>
 					<span class="price__amount"><?php echo esc_html( $support ); ?><small>kr</small></span>
 					<span class="price__note"><?php esc_html_e( 'Betala lite extra så går mellanskillnaden till spexet.', 'studentspex' ); ?></span>
-				</div>
+				</<?php echo $box_tag; ?>>
 			<?php endif; ?>
 		</div>
 	<?php endif; ?>
