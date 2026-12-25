@@ -10,12 +10,18 @@
 $level   = max( 1, min( 2, (int) $attributes['level'] ) );
 $heading = studentspex_inline( $attributes['title'] );
 $sub     = '';
+$cover   = '';
 if ( 'show' === $attributes['source'] ) {
 	$show = studentspex_show( studentspex_current_show_id() );
 	if ( $show ) {
 		$heading = esc_html( $show['title'] );
 		$sub     = $show['subtitle'];
+		$cover   = $show['cover_url'];
 	}
+}
+$extra = array();
+if ( $cover ) {
+	$extra['style'] = '--hero-cover:url(' . esc_url( $cover ) . ')';
 }
 $image = '';
 if ( $attributes['imageId'] ) {
@@ -25,7 +31,7 @@ if ( ! $image && $attributes['imageUrl'] ) {
 	$image = $attributes['imageUrl'];
 }
 ?>
-<section <?php echo studentspex_wrapper( 'stage page-hero', array(), $attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<section <?php echo studentspex_wrapper( 'stage page-hero' . ( $cover ? ' page-hero--cover' : '' ), $extra, $attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<?php echo studentspex_spotlights( $attributes['spotlights'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 	<div class="container page-hero__grid">
 		<div>

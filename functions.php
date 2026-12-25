@@ -84,6 +84,15 @@ function studentspex_js_class() {
 add_action( 'wp_head', 'studentspex_js_class', 1 );
 
 /**
+ * The theme is designed in one palette only: tell browsers not to repaint it, so Safari's
+ * Adaptive Dark Mode (iOS/macOS 27.3) and similar automatic darkening leave it alone.
+ */
+function studentspex_color_scheme_meta() {
+	echo '<meta name="color-scheme" content="only light">' . "\n";
+}
+add_action( 'wp_head', 'studentspex_color_scheme_meta', 1 );
+
+/**
  * Block styles on core blocks used by the patterns.
  */
 function studentspex_register_block_styles() {
