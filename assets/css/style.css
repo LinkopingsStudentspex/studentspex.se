@@ -6,6 +6,8 @@
 
 /* ---------- Tokens ---------- */
 :root {
+  /* One palette only: opts out of Safari's Adaptive Dark Mode and other automatic darkening. */
+  color-scheme: only light;
   /* Palette: stage blues + spotlight gold */
   --ink: var(--wp--preset--color--ink);
   --navy: var(--wp--preset--color--navy);
