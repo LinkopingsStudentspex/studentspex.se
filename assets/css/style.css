@@ -273,12 +273,14 @@ ul, ol { padding-left: 1.2em; }
 .hero { padding-block: clamp(40px, 5vw, 64px) calc(clamp(40px, 5vw, 64px) + 28px); }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(180px, 23vw, 300px); gap: clamp(24px, 5vw, 64px); align-items: center; }
 .hero__kicker {
-  display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5em .9em;
-  padding: .5em 1em .5em .6em; border-radius: 999px;
-  background: rgba(255, 255, 255, .06); border: 1px solid var(--line-inv);
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5em .9em;
   font-size: var(--fs-sm); font-weight: 600; color: var(--text-inv-soft); margin-bottom: 26px;
 }
-.hero__kicker strong { color: var(--ink); background: var(--gold); border-radius: 999px; padding: .2em .7em; font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; }
+.hero__kicker strong {
+  display: inline-block; color: var(--ink); background: var(--gold); border-radius: 999px;
+  padding: .45em 1em .4em; font-size: var(--fs-xs); line-height: 1; letter-spacing: .1em; text-transform: uppercase;
+  box-shadow: 0 6px 18px -8px rgba(255, 201, 74, .7);
+}
 .hero h1 { margin-bottom: 0; }
 .hero h1 .accent { color: var(--gold); font-style: italic; font-weight: 900; }
 .hero__sub { font-family: var(--font-display); font-style: italic; font-size: var(--fs-xl); color: var(--sky); margin-bottom: 1.1em; font-weight: 500; }
@@ -859,8 +861,8 @@ a.price:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .social-tile--tt { background: linear-gradient(135deg, #111 0%, #25243a 100%); }
 .social-mini--tt { background: #111; }
 
-/* Front-page hero with a production cover image instead of the diamond curtain. */
-.hero--cover::before {
+/* Front-page hero and Nästa spex hero with the production's cover image instead of the diamond curtain. */
+.hero--cover::before, .page-hero--cover::before {
   background:
     radial-gradient(70% 55% at 50% 120%, rgba(38, 83, 217, .45), transparent 70%),
     linear-gradient(90deg, rgba(4, 9, 26, .92) 0%, rgba(4, 9, 26, .55) 45%, rgba(4, 9, 26, .35) 100%),
@@ -868,7 +870,28 @@ a.price:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
     var(--hero-cover) center / cover no-repeat;
 }
 @media (max-width: 700px) {
-  .hero--cover::before { background-size: auto, auto, auto, cover; background-position: center; }
+  .hero--cover::before, .page-hero--cover::before { background-size: auto, auto, auto, cover; background-position: center; }
+}
+
+/* Header over a cover-image hero: when the page opens with one, the header drops its solid bar and
+   floats over the image (shaded from the top so the menu stays readable). It turns into the frosted
+   bar once the page scrolls, and stays solid while the mobile menu is open. */
+:root { --header-h: 88px; }
+.wp-site-blocks:has(.wp-block-post-content > :is(.hero--cover, .page-hero--cover):first-child) .site-header-part {
+  margin-bottom: calc(-1 * var(--header-h));
+}
+.wp-site-blocks:has(.wp-block-post-content > :is(.hero--cover, .page-hero--cover):first-child) .site-header:not(.is-scrolled)::before {
+  background: linear-gradient(180deg, rgba(4, 9, 26, .72) 0%, rgba(4, 9, 26, .38) 60%, rgba(4, 9, 26, 0) 100%);
+}
+.wp-site-blocks:has(.wp-block-post-content > :is(.hero--cover, .page-hero--cover):first-child) .site-header:not(.is-scrolled) .wp-block-navigation-item__content {
+  text-shadow: 0 1px 10px rgba(4, 9, 26, .6);
+}
+body.nav-open .site-header::before { background: var(--ink) !important; }
+.wp-block-post-content > .hero--cover:first-child {
+  padding-top: calc(var(--header-h) + clamp(40px, 5vw, 64px));
+}
+.wp-block-post-content > .page-hero--cover:first-child {
+  padding-top: calc(var(--header-h) + max(16px, calc(clamp(56px, 8vw, 104px) - 50px)));
 }
 .hero h1 em { color: var(--gold); font-style: italic; font-weight: 900; }
 
@@ -886,7 +909,9 @@ a.price:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
 /* ---------- Core blocks dressed in the theme ---------- */
 .wp-block-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
-.wp-block-button__link, .wp-element-button {
+/* ":root" lifts these above core's global styles (":root :where(.wp-element-button, …)", same
+   specificity otherwise), which caching plugins such as LiteSpeed print after this file. */
+:root .wp-block-button__link, :root .wp-element-button {
   --btn-bg: var(--gold); --btn-fg: var(--ink);
   display: inline-flex; align-items: center; justify-content: center; gap: .55em;
   min-height: 52px; padding: .85em 1.5em;
@@ -1124,4 +1149,5 @@ a.partner__link:hover .partner__logo { transform: rotate(-12deg); }
 @media (min-width: 861px) {
   .hero { min-height: clamp(520px, 60vh, 620px); display: flex; flex-direction: column; justify-content: center; }
   .hero > .container { width: 100%; }
+  .wp-block-post-content > .hero--cover:first-child { min-height: calc(var(--header-h) + clamp(520px, 60vh, 620px)); }
 }
