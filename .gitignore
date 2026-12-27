@@ -5,6 +5,7 @@
 node_modules/
 theme/build/
 dist/
+build/
 
 # Local dev logs (WordPress Playground mu-plugins write these)
 dev/mu-plugins/*.log
